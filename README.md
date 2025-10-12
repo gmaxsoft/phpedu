@@ -65,6 +65,8 @@ Follow these steps to set up the CMS locally:
    DB_PASS=
    FRONTEND_URL=http://localhost:3000
    SECRET_KEY=your-secure-secret-key
+   DEFAULT_BLOCK_LANG = 1
+   SLIDERFILESPATH = 'upload/sliderImg/'
    ```
 
 5. **Set Up the Database**:
