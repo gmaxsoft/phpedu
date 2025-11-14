@@ -1,154 +1,161 @@
-# Maxsoft MVC CMS
+# Projekt Edukacyjny: OOP i SOLID w PHP
 
-A modern, lightweight Content Management System (CMS) built with PHP and JavaScript, designed for flexibility and ease of use. This CMS leverages an MVC architecture, utilizing PHP libraries like Laravel's Eloquent ORM, Twig templating, and a simple router, combined with a robust front-end setup using Webpack, Bootstrap, and jQuery.
+Ten projekt zawiera kompleksowe przykłady programowania obiektowego (OOP) oraz zasad SOLID w języku PHP.
 
-## Features
-
-- **MVC Architecture**: Organized structure with Core and App namespaces for clean code separation.
-- **Database Support**: Uses Laravel's Eloquent ORM (`illuminate/database`) for database interactions.
-- **Templating**: Powered by Twig (`twig/twig`) for dynamic and secure template rendering.
-- **Routing**: Simple and fast routing with `pecee/simple-router`.
-- **Front-End**: Built with Bootstrap 5, jQuery, and Webpack for modern, responsive UI.
-- **Additional Tools**:
-  - PDF generation with `mpdf/mpdf`.
-  - Image processing with `spatie/image`.
-  - JWT authentication with `firebase/php-jwt`.
-  - Environment configuration with `vlucas/phpdotenv`.
-- **Development Tools**: Includes GrumPHP for code quality and Webpack for asset bundling.
-
-## Prerequisites
-
-Before setting up the project, ensure you have the following installed:
-
-- **PHP**: 8.1 or higher
-- **Composer**: For PHP dependency management
-- **Node.js**: 16.x or higher
-- **npm**: For JavaScript dependency management
-- **MySQL**: For database storage
-- **Git**: For cloning the repository
-
-## Installation
-
-Follow these steps to set up the CMS locally:
-
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/gmaxsoft/cms.git
-   cd cms
-   ```
-
-2. **Install PHP Dependencies**:
-   Run the following command to install the required PHP packages:
-   ```bash
-   composer install
-   ```
-
-3. **Install JavaScript Dependencies**:
-   Install front-end dependencies using npm:
-   ```bash
-   npm install
-   ```
-
-4. **Set Up Environment**:
-   Copy the `.env.example` file (if available) to `.env` and configure your environment variables:
-   ```bash
-   cp .env.example .env
-   ```
-   Update the `.env` file with your database credentials and other settings. Example configuration:
-   ```env
-   DEBUG=true
-   DEFAULT_BLOCK_LANG=1
-   DB_DRIVER=mysql
-   DB_HOST=localhost
-   DB_NAME=YOUR OWN DATABASE NAME
-   DB_USER=root
-   DB_PASS=
-   FRONTEND_URL=http://localhost:3000
-   SECRET_KEY=your-secure-secret-key
-   DEFAULT_BLOCK_LANG = 1
-   SLIDERFILESPATH = 'upload/sliderImg/'
-   ```
-
-5. **Set Up the Database**:
-   Create a MySQL database named `YOUR OWN DATABASE NAME` (or your preferred name, matching the `DB_NAME` in `.env`). To start the database installation process, enter `http://localhost:3000/install.php`. Follow the instructions.
-   ```
-
-6. **Build Front-End Assets**:
-   Compile and bundle the front-end assets using Webpack:
-   ```bash
-   npm run build
-   ```
-
-7. **Start the Development Server**:
-   Start the Webpack development server for front-end development:
-   ```bash
-   npm run dev
-   ```
-   Alternatively, serve the PHP application using a local server (e.g., PHP's built-in server):
-   ```bash
-   php -S localhost:8000 -t public
-   ```
-
-8. **Access the CMS**:
-   Open your browser and navigate to `http://localhost:3000` for the front-end or `http://localhost:8000` for the PHP server, depending on your setup.
-
-## Usage
-
-- **Admin Panel**: Access the CMS admin panel (if implemented) via the configured `FRONTEND_URL`.
-- **Customizing Templates**: Modify Twig templates in the `app/views` directory (assumed based on standard MVC structure).
-- **Adding Routes**: Define custom routes in the `app` directory using `pecee/simple-router`.
-- **Asset Management**: Update SCSS files in `public/scss` or JavaScript files in `public/js` and rebuild assets with `npm run build`.
-
-## Project Structure
+## Struktura projektu
 
 ```
-cms/
-├── app/                    # Application logic (Controllers, Models, etc.)
-├── core/                   # Core CMS functionality
-├── public/                 # Publicly accessible files
-│   ├── js/                 # JavaScript source files
-│   ├── scss/               # SCSS source files
-├── dist/                   # Compiled front-end assets
-├── vendor/                 # Composer dependencies
-├── node_modules/           # npm dependencies
-├── .env                    # Environment configuration
-├── composer.json           # PHP dependencies
-├── package.json            # JavaScript dependencies
-├── webpack.config.js       # Webpack configuration
-└── README.md               # Project documentation
+/
+├── OOP/                           # Przykłady Object-Oriented Programming
+│   ├── classes_and_objects.php    # Klasy i obiekty
+│   ├── abstraction.php           # Abstrakcja
+│   ├── encapsulation.php         # Enkapsulacja
+│   ├── inheritance.php           # Dziedziczenie
+│   ├── polymorphism.php          # Polimorfizm
+│   ├── interfaces.php            # Interfejsy
+│   ├── abstract_classes.php      # Klasy abstrakcyjne
+│   └── traits.php                # Traits
+├── SOLID/                         # Przykłady zasad SOLID
+│   ├── single_responsibility_principle.php    # SRP - Pojedyncza odpowiedzialność
+│   ├── open_closed_principle.php              # OCP - Otwarte-zamknięte
+│   ├── liskov_substitution_principle.php      # LSP - Podstawienie Liskov
+│   ├── interface_segregation_principle.php    # ISP - Segregacja interfejsów
+│   └── dependency_inversion_principle.php     # DIP - Odwrócenie zależności
+├── UnitTest/                      # Testy jednostkowe
+│   ├── CalculatorTest.php         # Testy kalkulatora
+│   └── SOLIDTest.php             # Testy zasad SOLID
+├── vendor/                        # Zależności Composer
+├── composer.json                  # Konfiguracja Composer
+├── phpunit.xml                   # Konfiguracja PHPUnit
+└── README.md                     # Ten plik
 ```
 
-## Development
+## Wymagania
 
-- **Code Quality**: Use GrumPHP for automated code quality checks:
-  ```bash
-  composer run-script grumphp
-  ```
-- **Front-End Development**: Run `npm run dev` for live reloading during development.
-- **Production Build**: Generate optimized assets for production:
-  ```bash
-  npm run build
-  ```
+- PHP >= 8.0
+- Composer
+- XAMPP (Apache + MySQL) lub inny serwer WWW
 
-## Contributing
+## Instalacja
 
-Contributions are welcome! Please follow these steps:
+1. Zainstaluj zależności:
+```bash
+composer install
+```
 
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature`).
-3. Make your changes and commit (`git commit -m 'Add your feature'`).
-4. Push to the branch (`git push origin feature/your-feature`).
-5. Open a pull request on GitHub.
+2. Uruchom serwer WWW (XAMPP) lub użyj wbudowanego serwera PHP:
+```bash
+php -S localhost:8000
+```
 
-Report bugs or suggest features via the [GitHub Issues](https://github.com/gmaxsoft/cms/issues) page.
+## Uruchamianie przykładów
 
-## License
+Każdy plik `.php` można uruchomić bezpośrednio w przeglądarce lub przez CLI:
 
-This project is licensed under the ISC License. See the [LICENSE](https://github.com/gmaxsoft/cms/blob/main/LICENSE) file for details.
+```bash
+php OOP/classes_and_objects.php
+php SOLID/single_responsibility_principle.php
+```
 
-## Contact
+## Uruchamianie testów
 
-For questions or support, contact the author:
-- **Name**: Maxsoft
-- **Email**: 133238725+gmaxsoft@users.noreply.github.com
-- **GitHub**: [gmaxsoft](https://github.com/gmaxsoft)
+Uruchom wszystkie testy jednostkowe:
+
+```bash
+./vendor/bin/phpunit
+```
+
+Uruchom konkretny test:
+
+```bash
+./vendor/bin/phpunit UnitTest/CalculatorTest.php
+```
+
+Uruchom testy z pokryciem kodu:
+
+```bash
+./vendor/bin/phpunit --coverage-html coverage
+```
+
+## Opis przykładów
+
+### OOP (Programowanie Obiektowe)
+
+1. **Classes and Objects** - Podstawy tworzenia klas i obiektów
+2. **Abstraction** - Ukrywanie złożoności implementacji
+3. **Encapsulation** - Kontrola dostępu do danych
+4. **Inheritance** - Dziedziczenie właściwości i metod
+5. **Polymorphism** - Wiele form tego samego interfejsu
+6. **Interfaces** - Kontrakty definiujące zachowanie
+7. **Abstract Classes** - Klasy nieinstancjonowalne z metodami abstrakcyjnymi
+8. **Traits** - Mechanizm wielokrotnego dziedziczenia kodu
+
+### SOLID
+
+1. **Single Responsibility Principle (SRP)**
+   - Klasa powinna mieć tylko jedną odpowiedzialność
+   - Przykład: Podział odpowiedzialności między walidację, bazę danych i logikę biznesową
+
+2. **Open-Closed Principle (OCP)**
+   - Klasy otwarte na rozszerzanie, zamknięte na modyfikację
+   - Przykład: Kalkulator powierzchni rozszerzany o nowe kształty bez zmiany kodu
+
+3. **Liskov Substitution Principle (LSP)**
+   - Obiekty klasy bazowej zastępowalne obiektami klas pochodnych
+   - Przykład: Kwadrat nie może dziedziczyć po prostokącie w nieprawidłowy sposób
+
+4. **Interface Segregation Principle (ISP)**
+   - Klienci nie powinni zależeć od nieużywanych interfejsów
+   - Przykład: Segregacja dużego interfejsu Worker na mniejsze, specyficzne interfejsy
+
+5. **Dependency Inversion Principle (DIP)**
+   - Zależność od abstrakcji, nie od konkretnych implementacji
+   - Przykład: Wstrzykiwanie zależności zamiast bezpośredniego tworzenia obiektów
+
+## Testy jednostkowe
+
+Projekt zawiera przykłady testów jednostkowych używających PHPUnit:
+
+- **CalculatorTest.php** - Testy podstawowych operacji matematycznych
+- **SOLIDTest.php** - Testy weryfikujące poprawność implementacji zasad SOLID
+
+## Przydatne komendy
+
+```bash
+# Sprawdź wersję PHP
+php --version
+
+# Sprawdź zainstalowane pakiety Composer
+composer show
+
+# Wygeneruj autoload
+composer dump-autoload
+
+# Uruchom testy z szczegółowymi wynikami
+./vendor/bin/phpunit --verbose
+
+# Uruchom testy konkretnej klasy
+./vendor/bin/phpunit --filter CalculatorTest
+
+# Sprawdź pokrycie kodu
+./vendor/bin/phpunit --coverage-text
+```
+
+## Nauka i ćwiczenia
+
+1. Przejrzyj każdy przykład i zrozum zasadę
+2. Spróbuj zmodyfikować kod i zobaczyć efekty
+3. Uruchom testy i upewnij się, że wszystko działa
+4. Spróbuj zaimplementować własne przykłady używając tych samych zasad
+5. Przeanalizuj różnice między "złym" a "dobrym" kodem w przykładach SOLID
+
+## Materiały dodatkowe
+
+- [PHP Manual - OOP](https://www.php.net/manual/en/language.oop5.php)
+- [PHPUnit Documentation](https://phpunit.readthedocs.io/)
+- [SOLID Principles](https://en.wikipedia.org/wiki/SOLID)
+- [Composer Documentation](https://getcomposer.org/doc/)
+
+## Licencja
+
+Ten projekt jest przeznaczony wyłącznie do celów edukacyjnych.
